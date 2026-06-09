@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Resultado Final</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>📊 Seu Resultado</h1>
+
+    <div id="Resultado"></div>
+
+    <br>
+    <a href="index.html">
+        <button>Refazer Teste</button>
+    </a>
+
+</div>
+
+<script>
+    const resultado = document.getElementById("resultado");
+    const total = localStorage.getItem("pontuacao");
+
+    let classificacao = "";
+    let dica = "";
+    let classe = "";
+
+    if (total <= 60) {
+        classificacao = "🌎 Pegada Baixa";
+        classe = "baixa";
+        dica = "Você tem hábitos sustentáveis! Continue assim!";
+    }
+    else if (total <= 120) {
+        classificacao = "🌱 Pegada Média";
+        classe = "media";
+        dica = "Você pode melhorar reduzindo consumo de carne e plástico.";
+    }
+    else {
+        classificacao = "⚠️ Pegada Alta";
+        classe = "alta";
+        dica = "Tente mudar hábitos como transporte e desperdício.";
+    }
+
+    resultado.className = classe;
+    resultado.innerHTML = `
+        <h2>${classificacao}</h2>
+        <p><strong>Pontuação:</strong> ${total} pontos</p>
+        <p>${dica}</p>
+    `;
+</script>
+
+</body>
+</html>
